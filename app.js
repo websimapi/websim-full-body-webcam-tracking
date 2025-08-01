@@ -1,5 +1,6 @@
 import * as poseDetection from "https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.0/dist/pose-detection.min.js";
 import * as tf from "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js";
+import "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.10.0/dist/tf-backend-webgl.min.js";
 
 class BodyTracker {
     constructor() {
@@ -74,7 +75,9 @@ class BodyTracker {
     }
     
     async loadModel() {
+        await tf.ready();
         await tf.setBackend('webgl');
+        
         const model = poseDetection.SupportedModels.MoveNet;
         const detectorConfig = {
             modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
@@ -175,4 +178,3 @@ class BodyTracker {
 
 // Initialize the application
 new BodyTracker();
-
